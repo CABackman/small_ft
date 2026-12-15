@@ -1,9 +1,7 @@
-from pathlib import Path
-
 import pytest
 from transformers import PreTrainedTokenizerBase
 
-from llm_posttrain import load_tokenizer, tokenize_string
+from llm_posttrain import tokenize_string
 
 
 @pytest.mark.parametrize(

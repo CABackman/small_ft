@@ -2,9 +2,10 @@ import os
 from pathlib import Path
 
 import pytest
+from transformers import PreTrainedModel, PreTrainedTokenizerBase
 
-from transformers import PreTrainedTokenizerBase, PreTrainedModel
 from llm_posttrain import load_model, load_tokenizer
+
 
 @pytest.fixture(scope="module")
 def base_model_dir() -> Path:
@@ -24,6 +25,7 @@ def base_model_dir() -> Path:
         pytest.skip("BASE_MODEL_DIR is not a directory")
 
     return model_dir
+
 
 @pytest.fixture(scope="module")
 def model(base_model_dir: Path) -> PreTrainedModel:
