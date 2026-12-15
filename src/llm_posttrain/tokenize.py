@@ -14,5 +14,7 @@ def load_tokenizer(model_dir: Path) -> PreTrainedTokenizerBase:
 
 
 def tokenize_string(text: str, tokenizer: PreTrainedTokenizerBase) -> list[int]:
+    if len(text) == 0:
+        raise ValueError("empty strings are not supported")
     tokens = tokenizer.encode(text)
     return [int(token_id) for token_id in tokens]
