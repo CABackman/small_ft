@@ -22,3 +22,12 @@ def base_model_dir() -> Path:
         pytest.skip("BASE_MODEL_DIR is not a directory")
 
     return model_dir
+
+@pytest.fixture(scope="module")
+def model(base_model_dir: Path) -> PreTrainedModel:
+    return load_model(base_model_dir)
+
+
+@pytest.fixture(scope="module")
+def tokenizer(base_model_dir: Path) -> PreTrainedTokenizerBase:
+    return load_tokenizer(base_model_dir)
