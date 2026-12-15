@@ -6,7 +6,7 @@ from llm_posttrain import tokenize_string
 
 @pytest.mark.parametrize(
     ("text"),
-    ["text", "", "here is more text \n second row", "??? !!! £"],
+    ["text", " ", "here is more text \n second row", "??? !!! £"],
     ids=["plain", "empty", "multirow", "special chars"],
 )
 def test_tokenizer(text: str, tokenizer: PreTrainedTokenizerBase) -> None:

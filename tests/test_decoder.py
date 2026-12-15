@@ -18,6 +18,8 @@ def test_decoder(
     decoded = decode_logits(output_logits, tokenizer)
 
     assert type(decoded) is str
+    assert isinstance(decoded, str)
+    assert len(decoded) > 0
 
     return None
 
@@ -27,9 +29,7 @@ def test_decoder(
     ["text", " ", "here is more text \n second row", "??? !!! £"],
     ids=["plain", "empty", "multirow", "special chars"],
 )
-def test_round_trip(
-    text: str, model: PreTrainedModel, tokenizer: PreTrainedTokenizerBase
-) -> None:
+def test_round_trip(text: str, tokenizer: PreTrainedTokenizerBase) -> None:
     tokenized = tokenize_string(text, tokenizer)
     output = tokenizer.decode(tokenized)
 
