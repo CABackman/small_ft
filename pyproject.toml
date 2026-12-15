@@ -1,5 +1,5 @@
 [project]
-name = "py-template"
+name = "llm_posttrain"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
@@ -7,11 +7,27 @@ authors = [
     { name = "Andreas Backman", email = "C.A.Backman@sms.ed.ac.uk" }
 ]
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "torch>=2.15.0",
+    "transformers>=5.27.1",
+]
 
 [build-system]
 requires = ["uv_build>=0.13.13,<0.14.0"]
 build-backend = "uv_build"
+
+dependencies = [
+  "torch",
+  "transformers",
+]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu" }]
 
 [dependency-groups]
 dev = [
