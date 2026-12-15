@@ -1,4 +1,5 @@
+from .forward_pass import forward_pass
 from .model import load_model
 from .tokenize import load_tokenizer, tokenize_string
 
-__all__ = ["load_tokenizer", "tokenize_string", "load_model"]
+__all__ = ["load_tokenizer", "tokenize_string", "load_model", "forward_pass"]
