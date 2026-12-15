@@ -1,7 +1,10 @@
 """module to load the model onto the computer with torch"""
 
-import torch
 from pathlib import Path
 
-def load_weights(weights_path: Path) -> torch.Tensor():
-    raise NotImplementedError
+from transformers import AutoModelForCausalLM, PreTrainedModel
+
+
+def load_model(weights_path: Path) -> PreTrainedModel:
+    model = AutoModelForCausalLM.from_pretrained(weights_path)
+    return model
