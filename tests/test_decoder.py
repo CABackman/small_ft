@@ -26,13 +26,17 @@ def test_decoder(
 
 @pytest.mark.parametrize(
     ("text"),
-    ["text", " ", "here is more text \n second row", "??? !!! £"],
+    ["text", "", "here is more text \n second row", "??? !!! £"],
     ids=["plain", "empty", "multirow", "special chars"],
 )
 def test_round_trip(text: str, tokenizer: PreTrainedTokenizerBase) -> None:
-    tokenized = tokenize_string(text, tokenizer)
-    output = tokenizer.decode(tokenized)
 
-    assert output == text
+    if len(text) == 0:
+        with pytest.raises(ValueError):
+            tokenized = tokenize_string(text, tokenizer)
+    else:
+        tokenized = tokenize_string(text, tokenizer)
+        output = tokenizer.decode(tokenized)
+        assert output == text
 
     return None
