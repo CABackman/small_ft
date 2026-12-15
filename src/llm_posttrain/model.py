@@ -6,5 +6,4 @@ from transformers import AutoModelForCausalLM, PreTrainedModel
 
 
 def load_model(weights_path: Path) -> PreTrainedModel:
-    model = AutoModelForCausalLM.from_pretrained(weights_path)
-    return model
+    return AutoModelForCausalLM.from_pretrained(weights_path)
