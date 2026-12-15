@@ -1,5 +1,6 @@
-import pytest
 from types import ModuleType
+
+import pytest
 import torch
 import transformers
 
