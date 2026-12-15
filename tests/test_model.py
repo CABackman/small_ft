@@ -18,7 +18,7 @@ def test_forward_pass(
     text: str, model: PreTrainedModel, tokenizer: PreTrainedTokenizerBase
 ) -> None:
     tokenized = tokenize_string(text, tokenizer)
-    output_logits = forward_pass(torch.tensor([tokenized]), model)
+    output_logits = forward_pass(torch.tensor([tokenized], dtype=torch.long), model)
 
     # tests output
     assert output_logits.shape == (1, len(tokenized), model.config.vocab_size)
