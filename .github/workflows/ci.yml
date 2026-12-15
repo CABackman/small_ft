@@ -1,0 +1,19 @@
+name: CI
+run-name: ${{ github.actor }} is activating a workflow
+on: [push, pull_request]
+jobs:
+  check-ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@main
+        with:
+          python-version: "3.14"
+          python-arch: x86_64
+      - run: uv sync --locked
+      - run: uv run ruff check .
+      - run: uv run ruff format . --check
+      - run: uv run mypy
+      - run: uv run pytest
+
+

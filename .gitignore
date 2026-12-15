@@ -1,0 +1,8 @@
+.venv
+.ruff_cache
+.git
+.uv.lock
+.pytest_cache
+dist/
+__pycache__
+.pre-commit-config.yaml
