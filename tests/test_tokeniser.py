@@ -26,17 +26,17 @@ def base_model_dir() -> Path:
 
     return model_dir
 
+
 @pytest.fixture(scope="module")
 def tokeniser(base_model_dir: Path) -> PreTrainedTokenizerBase:
     return load_tokeniser(base_model_dir)
 
+
 @pytest.mark.parametrize(
     ("text"),
-     ["text",
-     "",
-     "here is more text \n second row",
-     "??? !!! £"],
-     ids=["plain", "empty", "multirow", "special chars"])
+    ["text", "", "here is more text \n second row", "??? !!! £"],
+    ids=["plain", "empty", "multirow", "special chars"],
+)
 def test_tokeniser(text: str, tokeniser: PreTrainedTokenizerBase) -> None:
     token_ids = tokenise_string(text, tokeniser)
     assert token_ids is not None

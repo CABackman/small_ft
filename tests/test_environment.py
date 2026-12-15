@@ -15,6 +15,7 @@ import transformers
 def test_imports(package_name: ModuleType, version: str) -> None:
     assert package_name.__version__ == version
 
+
 @pytest.fixture()
 def base_model_dir() -> Path:
     env_dir = os.environ.get("BASE_MODEL_DIR")
@@ -33,6 +34,7 @@ def base_model_dir() -> Path:
         pytest.skip("BASE_MODEL_DIR is not a directory")
 
     return model_dir
+
 
 @pytest.mark.parametrize(
     "file_name",
