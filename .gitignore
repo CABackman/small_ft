@@ -6,3 +6,4 @@
 dist/
 __pycache__
 .pre-commit-config.yaml
+checkpoints/
