@@ -5,7 +5,6 @@
 .pytest_cache
 dist/
 __pycache__
-.pre-commit-config.yaml
 checkpoints/
 .vscode
 .mypy_cache
