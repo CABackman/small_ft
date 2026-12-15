@@ -6,11 +6,6 @@ from transformers import PreTrainedTokenizerBase
 from llm_posttrain import load_tokenizer, tokenize_string
 
 
-@pytest.fixture(scope="module")
-def tokenizer(base_model_dir: Path) -> PreTrainedTokenizerBase:
-    return load_tokenizer(base_model_dir)
-
-
 @pytest.mark.parametrize(
     ("text"),
     ["text", "", "here is more text \n second row", "??? !!! £"],

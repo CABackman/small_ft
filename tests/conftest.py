@@ -3,6 +3,8 @@ from pathlib import Path
 
 import pytest
 
+from transformers import PreTrainedTokenizerBase, PreTrainedModel
+from llm_posttrain import load_model, load_tokenizer
 
 @pytest.fixture(scope="module")
 def base_model_dir() -> Path:
