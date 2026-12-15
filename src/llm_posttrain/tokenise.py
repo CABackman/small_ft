@@ -3,6 +3,7 @@ Small script to load the tokeniser from the qwen base path
 and tokenise a given text string
 """
 from pathlib import Path
+
 from transformers import AutoTokenizer, PreTrainedTokenizerBase
 
 
