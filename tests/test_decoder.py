@@ -17,6 +17,22 @@ def test_decoder(
     output_logits = forward_pass(torch.tensor([tokenized], dtype=torch.long), model)
     decoded = decode_logits(output_logits, tokenizer)
 
-    assert decoded is not None
+    assert type(decoded) is str
+
+    return None
+
+
+@pytest.mark.parametrize(
+    ("text"),
+    ["text", " ", "here is more text \n second row", "??? !!! £"],
+    ids=["plain", "empty", "multirow", "special chars"],
+)
+def test_round_trip(
+    text: str, model: PreTrainedModel, tokenizer: PreTrainedTokenizerBase
+) -> None:
+    tokenized = tokenize_string(text, tokenizer)
+    output = tokenizer.decode(tokenized)
+
+    assert output == text
 
     return None

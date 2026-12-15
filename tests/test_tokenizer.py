@@ -11,5 +11,5 @@ from llm_posttrain import tokenize_string
 )
 def test_tokenizer(text: str, tokenizer: PreTrainedTokenizerBase) -> None:
     token_ids = tokenize_string(text, tokenizer)
-    assert token_ids is not None
+    assert type(token_ids) is list
     return None
