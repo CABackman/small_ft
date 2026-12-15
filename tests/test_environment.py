@@ -15,8 +15,7 @@ import transformers
 def test_imports(package_name: ModuleType, version: str) -> None:
     assert package_name.__version__ == version
 
-
-@pytest.fixture
+@pytest.fixture()
 def base_model_dir() -> Path:
     env_dir = os.environ.get("BASE_MODEL_DIR")
     if env_dir:
@@ -35,7 +34,6 @@ def base_model_dir() -> Path:
 
     return model_dir
 
-
 @pytest.mark.parametrize(
     "file_name",
     [
@@ -49,8 +47,3 @@ def base_model_dir() -> Path:
 )
 def test_base_model_files_exist(base_model_dir: Path, file_name: str) -> None:
     assert base_model_dir.joinpath(file_name).is_file()
-
-
-@pytest.mark.parametrize(("text"), [None])
-def test_loop(text: str) -> None:
-    return None
