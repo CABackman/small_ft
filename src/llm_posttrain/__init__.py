@@ -1,4 +1,4 @@
 from .model import load_model
-from .tokenise import load_tokeniser, tokenise_string
+from .tokenize import load_tokenizer, tokenize_string
 
-__all__ = ["load_tokeniser", "tokenise_string", "load_model"]
+__all__ = ["load_tokenizer", "tokenize_string", "load_model"]
